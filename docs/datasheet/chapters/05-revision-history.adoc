@@ -1,0 +1,9 @@
+[#revision-history]
+= Revision History
+
+[cols="1,1,4",options="header"]
+|===
+| Revision | Date | Changes
+| 1.1 | 2026-12-13 | Added <<tx-swing-table>>. Updated the reset value of `TX_EQ_CFG.POST_CURSOR`.
+| 1.0 | 2026-11-02 | Initial release.
+|===

@@ -1,0 +1,36 @@
+name: docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xsltproc docbook-xsl-ns fop libxml2-utils
+          sudo gem install asciidoctor --no-document
+          pip install -r requirements.txt
+
+      - name: Checks (register map, terminology, cross-references)
+        run: make check
+
+      - name: Build PDF and HTML
+        run: make pdf html
+
+      - name: Compare with the previous release
+        run: make diff OLD=examples/datasheet-rev1.0.pdf
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: datasheet
+          path: |
+            build/datasheet/datasheet.pdf
+            build/datasheet/html/
+            build/datasheet/diff-report.html

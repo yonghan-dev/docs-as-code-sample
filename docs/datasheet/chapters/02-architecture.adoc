@@ -1,0 +1,39 @@
+[#architecture]
+= Architecture
+
+The {product} contains one PLL shared by all lanes, {lanes} transmit/receive lane pairs and a register block.
+<<tbl-blocks>> lists the main blocks.
+
+[#tbl-blocks]
+.Main functional blocks
+[cols="1,3",options="header"]
+|===
+| Block | Function
+| PLL | Generates the high-speed clock for all lanes. Lock status is reported in `PHY_STATUS.PLL_LOCK`.
+| TX lane | Serializes parallel data and drives the output with programmable de-emphasis.
+| RX lane | Equalizes, recovers the clock (CDR) and deserializes incoming data.
+| Register block | Holds the control and status registers described in <<registers>>.
+|===
+
+[#power-up]
+== Power-Up Sequence
+
+. Apply all supplies listed in <<electrical>>.
+. Program the data rate in `PHY_CTRL.RATE_SEL`.
+. Write 1 to `PHY_CTRL.RESET_N` to release the PHY from reset.
+. Wait until `PHY_STATUS.PLL_LOCK` reads 1. This takes at most 50 µs.
+. Enable the required lanes in `PHY_CTRL.LANE_EN`.
+. Wait until the matching bits in `PHY_STATUS.CDR_LOCK` read 1.
+
+[#tx-swing-table]
+== Transmitter Output Swing
+
+.TX_EQ_CFG.SWING encoding
+[cols="1,2",options="header"]
+|===
+| SWING value | Differential swing (mVppd)
+| 0x0 | 400
+| 0x4 | 600
+| 0x8 | 800 (default)
+| 0xC | 1000
+|===

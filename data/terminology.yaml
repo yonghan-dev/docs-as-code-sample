@@ -1,0 +1,15 @@
+# Preferred terms. Each entry lists variants that must not appear in the source.
+# tools/check_terms.py fails the build when a forbidden variant is found.
+terms:
+  - preferred: "PLL"
+    forbidden: ["P.L.L.", "pll"]
+  - preferred: "de-emphasis"
+    forbidden: ["deemphasis", "de emphasis"]
+  - preferred: "data rate"
+    forbidden: ["datarate", "data-rate"]
+  - preferred: "lane"
+    forbidden: ["channel lane"]
+  - preferred: "reset"
+    forbidden: ["re-set"]
+  - preferred: "Gbps"
+    forbidden: ["Gb/s", "GBPS", "gbps"]

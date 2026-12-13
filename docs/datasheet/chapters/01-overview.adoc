@@ -1,0 +1,22 @@
+[#overview]
+= Overview
+
+The {product} is a {lanes}-lane SerDes PHY that supports data rates from 2.5 Gbps to {max-rate}.
+It targets chip-to-chip and board-level links in SoCs built on 12 nm and smaller process nodes.
+
+[#features]
+== Key Features
+
+* {lanes} independent lanes, each up to {max-rate}
+* Programmable transmitter de-emphasis with pre-cursor and post-cursor control
+* Adaptive receiver equalization (CTLE and 5-tap DFE)
+* Shared ring-oscillator PLL with spread-spectrum clocking support
+* 32-bit APB register interface, described in <<registers>>
+* Built-in PRBS generator and checker for link testing
+
+[#applications]
+== Applications
+
+* Die-to-die links in multi-chip packages
+* Board-level links between an SoC and an FPGA or accelerator
+* Test chips for interface characterization

@@ -1,0 +1,24 @@
+include::../shared/attributes.adoc[]
+= {product-full} Datasheet
+:doctype: book
+:toc:
+:sectnums:
+:xrefstyle: short
+:revnumber: {doc-revision}
+:revdate: {doc-date}
+
+[preface]
+== About This Document
+
+This datasheet describes the features, architecture, register map and electrical characteristics of the {product-full}.
+It is a fictional sample written to show a docs-as-code workflow. {company} and {product} do not exist.
+
+include::chapters/01-overview.adoc[leveloffset=+1]
+
+include::chapters/02-architecture.adoc[leveloffset=+1]
+
+include::chapters/03-registers.adoc[leveloffset=+1]
+
+include::chapters/04-electrical.adoc[leveloffset=+1]
+
+include::chapters/05-revision-history.adoc[leveloffset=+1]

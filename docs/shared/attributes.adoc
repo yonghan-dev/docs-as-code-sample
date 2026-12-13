@@ -1,0 +1,8 @@
+// Shared attributes. Change a value here and every document picks it up.
+:company: Example Semiconductor
+:product: EX-PHY16
+:product-full: EX-PHY16 Multi-Rate SerDes PHY IP
+:max-rate: 16 Gbps
+:lanes: 4
+:doc-revision: 1.1
+:doc-date: 2026-12-13
