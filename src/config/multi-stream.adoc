@@ -22,7 +22,7 @@
 :version_streams: 0x4
 :ppc_max: 4
 :ppc_msb: 3
-:pixel_modes: 1, 2, or 4 pixels for each clock
+:pixel_modes: 1, 2, or 4 pixels per clock
 :pix_mode_values: 0 = 1 pixel, 1 = 2 pixels, 2 = 4 pixels
 :pix_width: 96
 :pix_msb: 95

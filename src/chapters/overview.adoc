@@ -15,7 +15,7 @@ image::system.drawio.svg[CSI-2 receive system,width=85%]
 * MIPI CSI-2 Version 2.0 receiver with a MIPI D-PHY PPI
 * 1 to 4 data lanes in any order
 * Header ECC correction and payload CRC check
-* 16 virtual channels, with a VC-ID and data type filter for each output stream
+* 16 virtual channels, with a VC-ID and data type filter per output stream
 * RAW6 to RAW20, RGB444 to RGB888, YUV420, and YUV422 data types
 * Interrupts for frame events and errors
 

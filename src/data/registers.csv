@@ -10,7 +10,7 @@ PKT_CFG,0x010,Packet configuration,,DROP_CRC_LINE,3,RW,0x0,1: drop lines with a 
 PKT_CFG,0x010,Packet configuration,,VCX_EN,2,RW,0x1,1: 16 virtual channels (VCX)
 PKT_CFG,0x010,Packet configuration,,CRC_EN,1,RW,0x1,1: check the payload CRC
 PKT_CFG,0x010,Packet configuration,,ECC_CORR_EN,0,RW,0x1,1: correct single-bit header errors
-IRQ_STATUS,0x020,Interrupt status,,STREAM,19:16,RO,0x0,One bit for each stream with a pending event
+IRQ_STATUS,0x020,Interrupt status,,STREAM,19:16,RO,0x0,One bit per stream with a pending event
 IRQ_STATUS,0x020,Interrupt status,,FRAME_ERR,12,W1C,0x0,Frame Start and Frame End did not pair
 IRQ_STATUS,0x020,Interrupt status,,DT_ERR,11,W1C,0x0,Unsupported data type dropped
 IRQ_STATUS,0x020,Interrupt status,,CRC_ERR,10,W1C,0x0,Payload CRC error
@@ -22,7 +22,7 @@ IRQ_STATUS,0x020,Interrupt status,,FS,0,W1C,0x0,Frame Start received
 IRQ_ENABLE,0x024,Interrupt enable,,ERR_EN,12:8,RW,0x00,Enable for IRQ_STATUS bits [12:8] on irq_err
 IRQ_ENABLE,0x024,Interrupt enable,,FUNC_EN,2:0,RW,0x0,Enable for IRQ_STATUS bits [2:0] on irq_func
 STREAMn_CFG,0x100 + 0x20 × n,Stream n configuration,,IEN,26:24,RW,0x0,Enable for STREAMn_STATUS bits [2:0]
-STREAMn_CFG,0x100 + 0x20 × n,Stream n configuration,,PIX_MODE,17:16,RW,0x0,Pixels for each clock: {pix_mode_values}
+STREAMn_CFG,0x100 + 0x20 × n,Stream n configuration,,PIX_MODE,17:16,RW,0x0,Pixels per clock: {pix_mode_values}
 STREAMn_CFG,0x100 + 0x20 × n,Stream n configuration,,DT_FILTER_EN,15,RW,0x0,1: accept only data type DT
 STREAMn_CFG,0x100 + 0x20 × n,Stream n configuration,,DT,13:8,RW,0x2B,Accepted data type (reset: RAW10)
 STREAMn_CFG,0x100 + 0x20 × n,Stream n configuration,,VC,7:4,RW,n,Accepted VC-ID

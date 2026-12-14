@@ -26,7 +26,7 @@ include::../data/clocks.csv[]
 |===
 
 The pixel clock must output a frame, with its blanking, within one frame period:
-f~pix~ ≥ H~total~ × V~total~ × frame rate / pixels for each clock.
+f~pix~ ≥ H~total~ × V~total~ × frame rate / pixels per clock.
 For example, {ex_hactive} × {ex_vactive} at {ex_fps} fps (H~total~ = {ex_htotal}, V~total~ = {ex_vtotal}) needs {ex_pix_clk}.
 
 Release `PRESETN` first, then `rx_resetn` and `pix_resetn` once their clocks run.
