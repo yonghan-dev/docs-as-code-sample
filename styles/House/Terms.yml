@@ -1,0 +1,17 @@
+# One name for each thing. This list is the term list of the house style: add a line when a review finds
+# two names for the same thing.
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: error
+ignorecase: false
+swap:
+  'VC ID|VCID|VC id': VC-ID
+  '[Vv]irtual channel ID': VC-ID
+  'DPHY|D-Phy|Dphy': D-PHY
+  'CSI2': CSI-2
+  '[Bb]yte clock': word clock
+  '[Ss]tart of [Ff]rame': Frame Start
+  '[Ee]nd of [Ff]rame': Frame End
+  'datatype': data type
+  'e\.g\.': for example
+  'i\.e\.': that is

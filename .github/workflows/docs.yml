@@ -1,36 +1,41 @@
+# Quality gates for every pull request, all on GitHub-hosted runners with open tools.
 name: docs
 
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
 
 jobs:
-  build:
-    runs-on: ubuntu-24.04
+  prose:
+    name: Prose lint (Vale)
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install Asciidoctor (Vale reads AsciiDoc through it)
+        run: sudo apt-get update && sudo apt-get install -y asciidoctor
+      - uses: errata-ai/vale-action@v2
+        with:
+          files: src
+          fail_on_error: true
 
-      - name: Install toolchain
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq xsltproc docbook-xsl-ns fop libxml2-utils
-          sudo gem install asciidoctor --no-document
-          pip install -r requirements.txt
-
-      - name: Checks (register map, terminology, cross-references)
-        run: make check
-
-      - name: Build PDF and HTML
-        run: make pdf html
-
-      - name: Compare with the previous release
-        run: make diff OLD=examples/datasheet-rev1.0.pdf
-
+  build:
+    name: Check and build the PDFs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - run: gem install asciidoctor-pdf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Source checks (Asciidoctor warnings, register fields, images)
+        run: python tools/check_docs.py
+      - name: Build both configurations; any Asciidoctor message fails the job
+        run: python tools/build.py --strict
       - uses: actions/upload-artifact@v4
         with:
-          name: datasheet
-          path: |
-            build/datasheet/datasheet.pdf
-            build/datasheet/html/
-            build/datasheet/diff-report.html
+          name: pdf
+          path: pdf/*.pdf

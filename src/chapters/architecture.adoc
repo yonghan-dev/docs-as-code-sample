@@ -1,0 +1,32 @@
+[#architecture]
+== Architecture
+
+[#fig-block-diagram]
+.Block diagram
+image::block-diagram-{config}.drawio.svg[Block diagram,width=85%]
+
+Lane Management puts the PPI data lanes in logical order and merges their bytes into one packet stream.
+The Low-Level Protocol block corrects header errors, checks the payload CRC, and tracks the frames of each virtual channel.
+ifdef::multi_stream[]
+The Stream Router sends each long packet to the first enabled stream whose VC-ID and data type filters match.
+endif::multi_stream[]
+
+Byte-to-Pixel writes each line into an external line buffer SRAM, then reads it in the pixel clock domain and unpacks it into pixels,
+so the video output lags the link by one line.
+Each stream needs a dual-port SRAM of {lbuf_width}-bit words that holds two lines: {ex_lbuf_depth} words for {ex_hactive} pixels of {ex_format}.
+
+[#clocks]
+=== Clocks and Resets
+
+[#tbl-clocks]
+.Clocks
+[%header%unbreakable,cols="2,1,3",format=csv]
+|===
+include::../data/clocks.csv[]
+|===
+
+The pixel clock must output a frame, with its blanking, within one frame period:
+f~pix~ ≥ H~total~ × V~total~ × frame rate / pixels for each clock.
+For example, {ex_hactive} × {ex_vactive} at {ex_fps} fps (H~total~ = {ex_htotal}, V~total~ = {ex_vtotal}) needs {ex_pix_clk}.
+
+Release `PRESETN` first, then `rx_resetn` and `pix_resetn` once their clocks run.

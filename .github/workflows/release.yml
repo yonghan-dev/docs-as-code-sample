@@ -1,0 +1,27 @@
+# A version tag (v1.2.0) builds the PDFs of that commit and publishes them as a GitHub release.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - run: gem install asciidoctor-pdf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/build.py --strict
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: pdf/*.pdf
+          generate_release_notes: true

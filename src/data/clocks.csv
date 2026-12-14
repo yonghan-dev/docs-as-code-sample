@@ -1,0 +1,4 @@
+Clock,Maximum,Domain
+phy_rxwordclkhs,{word_clk_max},"Lane management, packet decoding, line buffer write"
+pix_clk,{pix_clk_max},"Line buffer read, video interface"
+PCLK,200 MHz,"Registers, interrupts"

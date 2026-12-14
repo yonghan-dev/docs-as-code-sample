@@ -1,7 +1,0 @@
-[#registers]
-= Register Map
-
-All registers are 32 bits wide and accessed through the APB interface.
-The tables in this chapter are generated from `data/registers.yaml` by `tools/gen_registers.py`; do not edit them by hand.
-
-include::../generated/registers.adoc[]

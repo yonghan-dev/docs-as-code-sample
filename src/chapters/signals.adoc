@@ -1,0 +1,29 @@
+[#signals]
+== Signals
+
+[#fig-io-diagram]
+.Top-level I/O diagram
+image::io-diagram-{config}.drawio.svg[Top-level I/O diagram,width=85%]
+
+Data lanes 1 to 3 have the same PPI ports as data lane 0.
+ifdef::multi_stream[]
+Streams 1 to 3 have the same video and line buffer ports as stream 0, with `vid1_` to `vid3_` and `lbuf1_` to `lbuf3_`.
+endif::multi_stream[]
+
+.Clock, reset, and host signals
+[%header%unbreakable,cols="5,1,1,6",format=csv]
+|===
+include::../data/signals-system.csv[]
+|===
+
+.PPI signals of data lane 0
+[%header%unbreakable,cols="5,1,1,6",format=csv]
+|===
+include::../data/signals-ppi.csv[]
+|===
+
+.Video and line buffer signals
+[%header%unbreakable,cols="5,1,1,6",format=csv]
+|===
+include::../data/signals-video.csv[]
+|===

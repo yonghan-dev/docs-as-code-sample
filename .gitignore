@@ -1,3 +1,10 @@
-build/
-docs/*/generated/
+# Generated during the build from src/data/registers.csv (never edit it; edit the CSV)
+/src/generated/
+
+# Downloaded by "vale sync"
+/styles/Microsoft/
+
+# Editor and tool leftovers
 __pycache__/
+*.pyc
+.vscode/

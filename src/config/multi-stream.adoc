@@ -1,0 +1,43 @@
+// Multi-stream configuration: feature flags and values.
+// The chapters test the feature flags (ifdef::multi_stream[]), never the configuration name.
+:config_label: Multi-stream configuration
+:config_short: multi-stream
+
+// feature flags
+:multi_stream:
+:ppi32:
+:pixel4_mode:
+
+// values
+:dphy_ver: 3.0
+:ppi_width: 32
+:ppi_msb: 31
+:ppi_bytes: 4
+:vld_msb: 3
+:ppi_text: 16 or 32 bits, set by PPI_CFG.WIDTH32
+:lane_rate_max: 6.0 Gbps
+:word_clk_max: 187.5 MHz
+:streams: 4
+:stream_range: 0 to 3
+:version_streams: 0x4
+:ppc_max: 4
+:ppc_msb: 3
+:pixel_modes: 1, 2, or 4 pixels for each clock
+:pix_mode_values: 0 = 1 pixel, 1 = 2 pixels, 2 = 4 pixels
+:pix_width: 96
+:pix_msb: 95
+:pix_clk_max: 400 MHz
+:lbuf_width: 128
+:lbuf_msb: 127
+:vid: vid0
+:lbuf: lbuf0
+
+// worked examples
+:ex_format: RAW12
+:ex_hactive: 3840
+:ex_vactive: 2160
+:ex_htotal: 4400
+:ex_vtotal: 2250
+:ex_fps: 60
+:ex_pix_clk: 148.5 MHz
+:ex_lbuf_depth: 720
