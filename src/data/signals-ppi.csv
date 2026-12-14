@@ -1,7 +1,0 @@
-Port,Dir,Width,Description
-phy_rxdatahs0[{ppi_msb}:0],I,{ppi_width},"HS receive data, first byte in bits [7:0]"
-phy_rxvalidhs0[{vld_msb}:0],I,{ppi_bytes},One valid bit for each byte
-phy_rxactivehs0,I,1,The lane receives a burst
-phy_stopstate0,I,1,The lane is in the Stop state
-phy_errsoths0,I,1,Start-of-transmission error
-phy_rxclkactivehs,I,1,The clock lane is in HS mode
