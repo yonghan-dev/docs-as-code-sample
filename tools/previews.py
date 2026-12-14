@@ -2,9 +2,8 @@
 
     python tools/previews.py            (needs PyMuPDF: pip install pymupdf)
 
-assets/covers.png    the two covers
-assets/variants.png  the same pages of the two configurations, side by side
-assets/pages.png     inside pages: configuration table, signal tables, register table, timing figure
+assets/covers.png  the two covers
+assets/pages.png   the same page in the two configurations, side by side
 """
 from pathlib import Path
 import fitz
@@ -44,15 +43,9 @@ def main():
     single = fitz.open(PDF / "csi2-rx-ip-datasheet-single-stream.pdf")
     multi = fitz.open(PDF / "csi2-rx-ip-datasheet-multi-stream.pdf")
     strip([(single, 0, "Single-stream configuration"), (multi, 0, "Multi-stream configuration")], "covers.png", scale=0.5)
-    block, io = "Figure 2. Block diagram", "Figure 3. Top-level I/O diagram"
-    strip([(single, page_of(single, block), "Single-stream: block diagram"),
-           (multi, page_of(multi, block), "Multi-stream: stream router, four paths"),
-           (single, page_of(single, io), "Single-stream: ports and widths"),
-           (multi, page_of(multi, io), "Multi-stream: same tables, other values")], "variants.png")
-    strip([(multi, page_of(multi, "1.2. Configuration", after=1), "Values from the configuration file"),
-           (multi, page_of(multi, "Table 5. Video and line buffer signals"), "Signal tables from CSV"),
-           (multi, page_of(multi, "Physical lane for each logical lane"), "Register table from registers.csv"),
-           (multi, page_of(multi, "Figure 4. Video interface timing"), "draw.io figures")], "pages.png")
+    timing = "Pixel Clock Frequency"
+    strip([(single, page_of(single, timing), "Single-stream: its clock limits and example"),
+           (multi, page_of(multi, timing), "Multi-stream: same source, other values")], "pages.png", scale=0.5)
 
 
 if __name__ == "__main__":

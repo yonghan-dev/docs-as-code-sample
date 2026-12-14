@@ -1,0 +1,54 @@
+[#clocks-and-timing]
+== Clocks and Timing
+
+The CSI-2 RX IP receives image data from a camera sensor over MIPI CSI-2 and delivers it as lines of pixels.
+This section covers the clocks that it needs, the order in which to release its resets, and the timing of its video output.
+
+[#fig-system]
+.CSI-2 receive system
+image::system.drawio.svg[CSI-2 receive system,width=85%]
+
+[#clocks]
+=== Clocks
+
+[#tbl-clocks]
+.Clocks
+[%header%unbreakable,cols="2,1,3",format=csv]
+|===
+include::../data/clocks.csv[]
+|===
+
+[#pixel-clock]
+=== Pixel Clock Frequency
+
+The pixel clock must output a frame, with its blanking, within one frame period:
+
+f~pix~ ≥ H~total~ × V~total~ × frame rate / pixels per clock
+
+For example, {ex_hactive} × {ex_vactive} {ex_format} at {ex_fps} fps (H~total~ = {ex_htotal}, V~total~ = {ex_vtotal})
+needs {ex_pix_clk} at {ppc_max} pixels per clock. The maximum pixel clock is {pix_clk_max}.
+
+[#resets]
+=== Resets
+
+. Release `PRESETN`.
+. Wait until `phy_rxwordclkhs` and `pix_clk` are stable.
+. Release `rx_resetn` and `pix_resetn`.
+
+[#video-timing]
+=== Video Interface
+
+[#fig-video-timing]
+.Video interface timing
+image::video-timing.drawio.svg[Video interface timing,width=75%]
+
+Horizontal valid frames each line and is one cycle wider than data valid on each side.
+Each transfer, D0 to Dn, carries up to {ppc_max} pixels. In the last transfer, the pixel valid bits show which pixel positions hold a pixel.
+ifdef::multi_stream[]
+Each of the {streams} output streams has its own video interface with this timing.
+endif::multi_stream[]
+
+'''
+
+MIPI, CSI-2, and D-PHY are trademarks or registered trademarks of MIPI Alliance.
+AMBA and APB are trademarks or registered trademarks of Arm Limited.

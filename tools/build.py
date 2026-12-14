@@ -1,4 +1,4 @@
-"""Build the datasheet: the register table, then one PDF for each configuration.
+"""Build the datasheet section: one PDF for each configuration.
 
     python tools/build.py                  # both configurations
     python tools/build.py -c multi-stream  # one configuration
@@ -8,7 +8,6 @@ Needs asciidoctor-pdf (gem install asciidoctor-pdf). The figures are draw.io fil
 document uses as they are: edit them in draw.io, nothing renders them.
 
 Outputs:
-    src/generated/registers.adoc           from src/data/registers.csv (not committed)
     pdf/csi2-rx-ip-datasheet-<config>.pdf  the finished documents
 """
 import argparse
@@ -17,9 +16,6 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import gen_registers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -53,7 +49,6 @@ def main():
     ap.add_argument("-c", "--config", action="append", choices=CONFIGS, help="configurations to build (default: all)")
     ap.add_argument("--strict", action="store_true", help="exit 1 when Asciidoctor reports anything")
     a = ap.parse_args()
-    gen_registers.write()
     found = sum(build(c) for c in (a.config or CONFIGS))
     if a.strict and found:
         print(f"{found} message(s): failing because of --strict")
