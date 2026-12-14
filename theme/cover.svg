@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Background of the title page (A4). The title, subtitle and revision come from the document. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="595.28" height="841.89" viewBox="0 0 595.28 841.89" font-family="Noto Sans, sans-serif">
+  <rect x="56.7" y="214" width="40" height="2.5" fill="#1F4E5A"/>
+  <text x="56.7" y="234" font-size="9" font-weight="bold" letter-spacing="2" fill="#1F4E5A">DATASHEET</text>
+  <line x1="56.7" y1="760" x2="538.6" y2="760" stroke="#CCD2D5" stroke-width="0.5"/>
+  <text x="56.7" y="775" font-size="7.5" fill="#777777">Writing sample. The IP in this document is fictional: its signals, registers and limits are invented.</text>
+  <text x="56.7" y="787" font-size="7.5" fill="#777777">MIPI CSI-2 and D-PHY are published specifications. Built from AsciiDoc and CSV sources with Asciidoctor PDF.</text>
+</svg>

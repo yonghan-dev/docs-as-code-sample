@@ -1,0 +1,8 @@
+Parameter,Value
+D-PHY version (PPI),{dphy_ver}
+PPI data width for each lane,{ppi_text}
+"Lane rate, maximum",{lane_rate_max}
+Output streams,{streams}
+Pixel modes,{pixel_modes}
+Pixel data bus,{pix_width} bits
+"Pixel clock, maximum",{pix_clk_max}

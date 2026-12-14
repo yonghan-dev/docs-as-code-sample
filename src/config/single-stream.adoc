@@ -1,0 +1,43 @@
+// Single-stream configuration: feature flags and values.
+// The chapters test the feature flags (ifdef::multi_stream[]), never the configuration name.
+:config_label: Single-stream configuration
+:config_short: single-stream
+
+// feature flags
+:single_stream:
+:ppi16:
+:pixel2_mode:
+
+// values
+:dphy_ver: 2.1
+:ppi_width: 16
+:ppi_msb: 15
+:ppi_bytes: 2
+:vld_msb: 1
+:ppi_text: 16 bits
+:lane_rate_max: 2.5 Gbps
+:word_clk_max: 156.25 MHz
+:streams: 1
+:stream_range: 0 (one stream)
+:version_streams: 0x1
+:ppc_max: 2
+:ppc_msb: 1
+:pixel_modes: 1 or 2 pixels for each clock
+:pix_mode_values: 0 = 1 pixel, 1 = 2 pixels
+:pix_width: 48
+:pix_msb: 47
+:pix_clk_max: 300 MHz
+:lbuf_width: 64
+:lbuf_msb: 63
+:vid: vid
+:lbuf: lbuf
+
+// worked examples
+:ex_format: RAW10
+:ex_hactive: 2592
+:ex_vactive: 1944
+:ex_htotal: 2800
+:ex_vtotal: 2000
+:ex_fps: 30
+:ex_pix_clk: 84 MHz
+:ex_lbuf_depth: 810

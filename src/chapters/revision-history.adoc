@@ -1,0 +1,15 @@
+:sectnums!:
+[#revision-history]
+== Revision History
+
+[%header%unbreakable,cols="1,2,7"]
+|===
+|Revision |Date |Changes
+
+|1.2 |2026-12-14 |Added the multi-stream configuration.
+|1.1 |2026-09-30 |Added <<video-timing>> and PKT_CFG.DROP_CRC_LINE.
+|1.0 |2026-06-15 |Initial release.
+|===
+
+MIPI, CSI-2, and D-PHY are trademarks or registered trademarks of MIPI Alliance.
+AMBA and APB are trademarks or registered trademarks of Arm Limited.

@@ -1,0 +1,108 @@
+# Page layout of the datasheet for Asciidoctor PDF. No text file knows about fonts, colours or page geometry:
+# a new look changes only this file and cover.svg.
+extends: default
+font:
+  catalog:
+    merge: true
+    Noto Sans:
+      normal: GEM_FONTS_DIR/notosans-regular-subset.ttf
+      bold: GEM_FONTS_DIR/notosans-bold-subset.ttf
+      italic: GEM_FONTS_DIR/notosans-italic-subset.ttf
+      bold_italic: GEM_FONTS_DIR/notosans-bold_italic-subset.ttf
+    M+ 1p Fallback:
+      normal: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
+      bold: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
+      italic: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
+      bold_italic: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
+  fallbacks: [M+ 1p Fallback]
+page:
+  size: A4
+  margin: [20mm, 20mm, 20mm, 20mm]
+base:
+  font_family: Noto Sans
+  font_color: 222222
+  font_size: 9.5
+  line_height_length: 13
+  line_height: $base_line_height_length / 9.5
+  text_align: left
+  border_color: CCD2D5
+heading:
+  font_color: 1A1A1A
+  font_style: bold
+  margin_top: 10
+  margin_bottom: 6
+  # keep a heading on the page of the block that follows it
+  min_height_after: auto
+  h2_font_size: 14
+  h2_margin_top: 18
+  h2_padding: [0, 0, 4, 0]
+  h2_border_width: [0, 0, 0.75, 0]
+  h2_border_color: 1F4E5A
+  h3_font_size: 10.5
+  h3_font_color: 1F4E5A
+title_page:
+  background_image: image:cover.svg[]
+  text_align: left
+  title:
+    top: 30%
+    font_size: 32
+    font_color: 1A1A1A
+    font_style: bold
+    line_height: 1
+  subtitle:
+    margin_top: 10
+    font_size: 13
+    font_color: 555555
+    font_style: normal
+  revision:
+    margin_top: 16
+    font_size: 9.5
+    font_color: 777777
+link:
+  font_color: 1F4E5A
+codespan:
+  font_family: M+ 1mn
+  font_color: 222222
+caption:
+  font_color: 333333
+  font_style: bold
+  font_size: 8.5
+  margin_inside: 4
+image:
+  align: center
+  caption:
+    align: center
+list:
+  item_spacing: 2
+  marker_font_color: 555555
+table:
+  font_size: 8.5
+  border_color: 8F9A9F
+  border_width: [0.75, 0, 0.75, 0]
+  grid_color: DDE2E4
+  grid_width: [0.5, 0]
+  cell_padding: [3, 5, 3, 5]
+  head:
+    background_color: F2F4F5
+    font_color: 1A1A1A
+    font_style: bold
+    border_bottom_width: 0.75
+    border_bottom_color: 8F9A9F
+  body:
+    stripe_background_color: transparent
+footer:
+  height: 12mm
+  border_color: CCD2D5
+  border_width: 0.5
+  font_color: 777777
+  font_size: 7.5
+  recto:
+    left:
+      content: 'CSI-2 RX IP Datasheet · {config_label} · Revision {revnumber}'
+    right:
+      content: '{page-number}'
+  verso:
+    left:
+      content: $footer_recto_left_content
+    right:
+      content: $footer_recto_right_content

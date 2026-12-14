@@ -1,0 +1,12 @@
+# Words that promise ease or hide detail. Say what happens instead.
+extends: existence
+message: "Avoid '%s': say what happens."
+level: warning
+ignorecase: true
+tokens:
+  - simply
+  - just
+  - easily
+  - obviously
+  - etc\.
+  - and so forth

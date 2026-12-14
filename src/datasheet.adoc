@@ -1,0 +1,32 @@
+// One datasheet, two configurations. tools/build.py builds it once for each configuration:
+//   asciidoctor-pdf -a config=multi-stream --theme theme/datasheet-theme.yml src/datasheet.adoc
+// The configuration file sets the feature flags and the values that the chapters and tables use.
+:config: single-stream
+include::config/{config}.adoc[]
+
+= CSI-2 RX IP: {config_label}
+:revnumber: 1.2
+:revdate: 2026-12-14
+:version-label: Revision
+:doctype: article
+:title-page:
+:sectnums:
+:sectnumlevels: 2
+:xrefstyle: short
+:imagesdir: images
+:figure-caption: Figure
+:table-caption: Table
+:table-stripes: none
+:description: Datasheet of a fictional MIPI CSI-2 receiver IP, {config_label}
+
+include::chapters/overview.adoc[]
+
+include::chapters/architecture.adoc[]
+
+include::chapters/signals.adoc[]
+
+include::chapters/registers.adoc[]
+
+include::chapters/timing.adoc[]
+
+include::chapters/revision-history.adoc[]

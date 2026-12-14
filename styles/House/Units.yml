@@ -1,0 +1,7 @@
+# 2.5 Gbps, not 2.5Gbps.
+extends: existence
+message: "Put a space between the number and the unit in '%s'."
+level: warning
+nonword: true
+tokens:
+  - '\b\d+(?:\.\d+)?(?:Gbps|Mbps|GHz|MHz|kHz|ns|ps|us|mW|KB|MB|UI|fps)\b'
